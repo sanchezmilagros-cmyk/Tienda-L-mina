@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Lúmina</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tienda Lúmina</h1>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#boxproductos">Productos</a></li>
+                <li>
+                    <a href="carrito.html">
+                        Carrito 🛒
+                        <span id="contadorcarrito" style="display:none;">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="boxproductos">
+    </main>
+
+    <footer>
+        <h2>Tienda Lúmina</h2>
+        <p>Av. Siempre Viva 550</p>
+        <p>+54 9 11 3232 6767</p>
+    </footer>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- Configuración -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Productos -->
+    <script src="cargarproductos.js"></script>
+
+</body>
+</html>

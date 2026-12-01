@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Urban Style</title>
+    <link rel="stylesheet" href="carrito.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_cart" />
+</head>
+<body>
+    <header>
+        <h1>Urban Style</h1>
+        <nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+
+        <li>
+            <a href="carrito.html">
+                🛒 <span id="contadorcarrito">0</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+    </header>
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Cantidad</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Editar</th>
+                </tr>
+            </thead>
+            <tbody id="lista">
+            </tbody>
+        </table>
+    </main>
+    <div class="carrito-resumen">
+        <h3 id="totalapagar">
+            Precio Total = $ 0
+        </h3>
+        <button id="finalizarcompra" class="btn btn-primary" type="button" onclick="finalizarCompra()">
+            Finalizar compra
+        </button>
+    </div>
+    <footer> 
+        <h2>Urban Style</h2>
+        <p>Av. Siempre Viva 550</p>
+        <p>+54 9 351 3325737</p>
+    </footer>
+
+    <script src="carrito.js"></script>
+</body>
+</html>
