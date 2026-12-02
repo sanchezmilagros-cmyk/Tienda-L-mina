@@ -1,13 +1,4 @@
 
-// cargarproductos.js
-
-import { db } from "./firebase-config.js";
-
-import {
-    collection,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 // FORMATO DE PRECIO
 function formatoPrecio(valor) {
     return Number(valor).toLocaleString("es-AR");
@@ -38,7 +29,9 @@ function actualizarContadorCarrito() {
 // OBTENER PRODUCTOS DESDE FIREBASE
 async function obtenerProductos() {
     try {
-        const consulta = await getDocs(collection(db, "productos"));
+        const consulta = await window.db
+            .collection("productos")
+            .get();
 
         return consulta.docs.map(documento => ({
             ...documento.data(),
@@ -69,31 +62,43 @@ async function cargar() {
     }
 
     productos.forEach(producto => {
-        const tarjeta = document.createElement("div");
 
+        const tarjeta = document.createElement("div");
         tarjeta.classList.add("boxproducto");
 
         tarjeta.innerHTML = `
-            <h2 id="nombre">${producto.nombre}</h2>
+            <h2 class="nombre"></h2>
 
-            <img
-                src="${producto.imagen}"
-                alt="${producto.nombre}"
-                width="200"
-            >
+            <img class="imgproducto" width="200">
 
-            <p id="detalle">${producto.descripcion || ""}</p>
+            <p class="detalle"></p>
 
-            <h3 id="precio">
-                $ ${formatoPrecio(producto.precio)}
-            </h3>
+            <h3 class="precio"></h3>
 
-            <p id="stock">Stock: ${producto.stock}</p>
+            <p class="stock"></p>
 
             <button type="button" class="btndetalle">
                 Ver detalle
             </button>
         `;
+
+        tarjeta.querySelector(".nombre").textContent =
+            producto.nombre || "";
+
+        tarjeta.querySelector(".imgproducto").src =
+            producto.imagen || "";
+
+        tarjeta.querySelector(".imgproducto").alt =
+            producto.nombre || "Producto";
+
+        tarjeta.querySelector(".detalle").textContent =
+            producto.descripcion || "";
+
+        tarjeta.querySelector(".precio").textContent =
+            "$ " + formatoPrecio(producto.precio);
+
+        tarjeta.querySelector(".stock").textContent =
+            "Stock: " + (producto.stock || "No especificado");
 
         tarjeta.querySelector(".btndetalle")
             .addEventListener("click", function() {
