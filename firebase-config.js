@@ -1,10 +1,4 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-    getFirestore
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig = {
     apiKey: "AIzaSyDemZgN6mLYAy6lZE8xXQm4cVmRWZUmZR4",
     authDomain: "tienda-lumina.firebaseapp.com",
@@ -15,6 +9,8 @@ const firebaseConfig = {
     measurementId: "G-NQV0JMNQ37"
 };
 
-const app = initializeApp(firebaseConfig);
+// Inicializar Firebase
+firebase.initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
+// Conectar con Firestore
+window.db = firebase.firestore();
